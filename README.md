@@ -3,6 +3,9 @@
 A live open-source intelligence console on a 3D globe. It runs on your own computer, opens in your web browser and
 reads public, passive data only. Free for personal, non-commercial use.
 
+**Try it in your browser: <https://auxt.github.io/SkynetRED-app/>** — the web console, nothing to install (see
+[below](#in-your-browser)).
+
 ![SkynetRED over Europe: ships, aircraft, pipelines, refineries, the Ukraine front line, disaster alerts](docs/globe.jpg)
 
 ![Lower Manhattan in 3D with street names](docs/city.jpg)
@@ -61,6 +64,17 @@ zoom back in on the Earth to land again. The **EARTH · SOLAR · MOON · MARS** 
   On Mars, Perseverance and Curiosity stand where they last stopped, with the whole route they have driven and their
   latest raw images.
 
+## In your browser
+
+<https://auxt.github.io/SkynetRED-app/> runs the same console from GitHub Pages. It shows a **snapshot** of the
+public feeds, remade about every half hour by this repository's [web workflow](.github/workflows/web.yml) (the
+latest release, run for a few minutes on a GitHub runner); the status bar says when it was made. Compared with the
+app on your computer it has no 3D buildings, no keyed layers, no OpenSky aircraft (only adsb.lol's), no building
+photos, and ships and aircraft that move only with each new snapshot.
+
+On an iPhone or iPad: open it in Safari → **Share** → **Add to Home Screen**; it then starts full screen like an app.
+On Android: Chrome's menu → **Add to Home screen** (or **Install app**). A large phone or a tablet works best.
+
 ## Download
 
 Get the zip for your computer from the [latest release](../../releases/latest), unzip it, and keep the `SkynetRED`
@@ -95,7 +109,8 @@ photorealistic 3D cities. Keys stay on your computer.
 
 ## Privacy
 
-Nothing is sent to the makers of SkynetRED. Your browser and SkynetRED's local server fetch public data directly from
+Nothing is sent to the makers of SkynetRED. The web console is plain files on GitHub Pages (GitHub sees the visit,
+as for any page there); its place search goes from your browser to Photon (komoot). Your browser and SkynetRED's local server fetch public data directly from
 the providers credited in the **Sources** panel. Text you search for goes to Photon (komoot); a building you click is
 looked up on OpenStreetMap, Wikidata and Wikimedia Commons. Your location, if you ask for it, stays in your browser.
 

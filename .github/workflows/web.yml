@@ -1,0 +1,81 @@
+# The SkynetRED web console on GitHub Pages: about every half hour, the latest release for Linux runs for a few
+# minutes on a GitHub runner, writes a snapshot of the public feeds (SkynetRED --snapshot), and the snapshot is
+# published with the release's own browser console beside it. Nothing is built here and no source is involved: the
+# release zip holds the executable, the minified console (app/client) and the web page (app/web).
+# Settings → Pages → Source must be "GitHub Actions".
+name: Web console
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:          # Actions → Web console → Run workflow: a new snapshot now (after a release, say)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: The latest release for Linux
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*-linux-x64.zip' --dir dl
+          unzip -q dl/*-linux-x64.zip -d dl
+          mv dl/SkynetRED-*-linux-x64 sky
+
+      # the feeds keep what they fetched on disk (satellite catalogues, daily datasets): kept between runs, so each run
+      # asks the sources only for what is new
+      - name: The feeds' disk cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            sky/app/var
+            !sky/app/var/energy
+            !sky/app/var/osmgrid
+            !sky/app/var/detail/cities.json
+          key: var-${{ steps.rel.outputs.tag }}-${{ github.run_id }}
+          restore-keys: var-${{ steps.rel.outputs.tag }}-
+
+      - name: The POLIS model's latest outputs
+        run: |
+          mkdir -p sky/app/var/polis
+          for f in stability_latest.csv mc_results.json; do
+            curl -fsSL -o "sky/app/var/polis/$f" "https://raw.githubusercontent.com/auxt/POLIS/main/outputs/$f" || echo "no $f"
+          done
+
+      # OpenSky is left out: its data is for non-commercial research use and not for republishing
+      - name: Snapshot of the public feeds
+        env:
+          SKYNET_DISABLE: opensky
+          SKYNET_NO_BROWSER: '1'
+        run: |
+          cd sky && ./SkynetRED --snapshot ../site --wait 300
+
+      - name: The page and the console
+        run: |
+          cp -R sky/app/client site/client
+          cp -R sky/app/web/. site/
+          touch site/.nojekyll
+          du -sh site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
