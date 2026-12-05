@@ -1,4 +1,4 @@
-SkynetRED includes the third-party software and data below, each under its own licence (the full texts follow).
+SkyRED includes the third-party software and data below, each under its own licence (the full texts follow).
 
 SOFTWARE
   Bun runtime (inside the executable) — MIT; it includes JavaScriptCore from WebKit (LGPL-2.1), whose source is at
@@ -12,14 +12,26 @@ SOFTWARE
 DATA BUNDLED IN app/var
   OGIM v3.0 — Oil and Gas Infrastructure Mapping database, Environmental Defense Fund / MethaneSAT, CC BY 4.0
     (Omara et al. 2023, https://doi.org/10.5194/essd-15-3761-2023): refineries, LNG and petroleum terminals, offshore
-    platforms, gas processing and compressor stations, flaring sites, pipelines (simplified and tiled by SkynetRED).
+    platforms, gas processing and compressor stations, flaring sites, pipelines (simplified and tiled by SkyRED).
   European power grid — © OpenStreetMap contributors, via the PyPSA-Eur prebuilt OSM grid v0.7; available under the
     Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). The files in app/var/osmgrid are a
     derived database made available under the ODbL.
   World cities (population over 1 million) — Natural Earth, public domain.
 
+DATA INSIDE THE EXECUTABLE AND THE CONSOLE (model inputs and outputs)
+  IMF World Economic Outlook database (the September 2026 vintage): the Economy layers and the starting data of TEMPEST
+    and KAIROS — © International Monetary Fund, reused under the IMF's terms (https://www.imf.org/external/terms.htm).
+  World Bank World Development Indicators — CC BY 4.0: age structure, fertility, life expectancy, participation,
+    migration and resource rents in KAIROS's country data (client/kairos).
+  Our World in Data — CC BY 4.0: electricity, its low-carbon share and fossil CO2 in KAIROS's country data (from Ember,
+    the Energy Institute and the Global Carbon Project).
+  V-Dem Regimes of the World (via Our World in Data) — CC BY-SA 4.0: regime types in POLIS and KAIROS; the regime values
+    in KAIROS's country data are a derived database under the same licence.
+  Wikidata — CC0: leaders, parties and elections in POLIS.
+  TEMPEST, KAIROS and POLIS (github.com/auxt) — MIT: the models' code and their bundled outputs.
+
 LIVE DATA
-  Everything else is fetched while SkynetRED runs, from the public services credited in the console's SOURCES panel,
+  Everything else is fetched while SkyRED runs, from the public services credited in the console's Sources panel,
   under those services' own terms (several allow non-commercial use only).
 
 FONTS

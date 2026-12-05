@@ -1,4 +1,4 @@
-SkynetRED — Interstellar Open Source Intelligence
+SkyRED — Open-source Interstellar Intelligence
 Copyright (c) 2026 Robert Auxt. All rights reserved.
 
 You may download, install and use this software free of charge for personal, non-commercial purposes.
