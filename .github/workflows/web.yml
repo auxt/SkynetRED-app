@@ -1,5 +1,5 @@
-# The SkynetRED web console on GitHub Pages: about every half hour, the latest release for Linux runs for a few
-# minutes on a GitHub runner, writes a snapshot of the public feeds (SkynetRED --snapshot), and the snapshot is
+# The SkyRED web console on GitHub Pages: about every half hour, the latest release for Linux runs for a few
+# minutes on a GitHub runner, writes a snapshot of the public feeds (SkyRED --snapshot), and the snapshot is
 # published with the release's own browser console beside it. Nothing is built here and no source is involved: the
 # release zip holds the executable, the minified console (app/client) and the web page (app/web).
 # Settings → Pages → Source must be "GitHub Actions".
@@ -36,7 +36,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*-linux-x64.zip' --dir dl
           unzip -q dl/*-linux-x64.zip -d dl
-          mv dl/SkynetRED-*-linux-x64 sky
+          mv dl/Sky*-linux-x64 sky                # SkyRED-<version>-linux-x64 (SkynetRED-… up to 0.5)
 
       # the feeds keep what they fetched on disk (satellite catalogues, daily datasets): kept between runs, so each run
       # asks the sources only for what is new
@@ -64,7 +64,9 @@ jobs:
           SKYNET_DISABLE: opensky
           SKYNET_NO_BROWSER: '1'
         run: |
-          cd sky && ./SkynetRED --snapshot ../site --wait 300
+          cd sky
+          exe=SkyRED; [ -x "$exe" ] || exe=SkynetRED   # the executable's name up to 0.5
+          "./$exe" --snapshot ../site --wait 300
 
       - name: The page and the console
         run: |
